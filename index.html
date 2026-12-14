@@ -15,10 +15,10 @@ body{margin:0;background:#f4efdc;color:var(--ink);font-family:"Be Vietnam Pro",s
 .hero h1{font-family:Lora,serif;font-size:40px;letter-spacing:.08em;color:var(--g);margin:10px 0 2px}
 .slogan {
     font-family: "Dancing Script", cursive;
-    font-size: clamp(15px, 4.5vw, 23px);
+    font-size: 23px;
     color: var(--o);
     margin: 0 0 14px;
-    white-space: nowrap;
+    line-height: 1.5;
     text-align: center;
 }
 .intro{font-family:Lora,serif;font-style:italic;color:var(--mut);margin:0 auto 14px;max-width:560px}
@@ -96,7 +96,9 @@ function render(){
     +'<div class="row"><button class="btn" id="bvid">TẢI VIDEO CHIA SẺ</button></div>'
     +'<div class="row"><button class="btn line" id="bback">← NHẬP TÊN KHÁC</button></div><div id="vbox"></div><div class="err" id="err">'+esc(st.msg)+'</div>';
   }else{
-    h+='<div class="hero">'+logo(170)+'<h1>GÓC TRI ÂN</h1><p class="slogan">'+esc(cfg.message)+'</p><p class="intro">'+esc(cfg.intro)+'</p><div class="guide">'+esc(cfg.guide)+'</div></div>';
+    h+='<div class="hero">'+logo(170)+'<h1>GÓC TRI ÂN</h1><p class="slogan">' +
+'20 năm<br>Hành trình học cách yêu người! +
+'</p>'<div class="guide">'+esc(cfg.guide)+'</div></div>';
     var a=active();
     if(!cfg.random)h+='<div style="margin-top:18px">'+a.map(function(t){return '<label class="card'+(t.id===st.sel?' sel':'')+'" data-id="'+t.id+'"><b>'+esc(t.name)+'</b><span>'+esc(t.aud)+'</span></label>'}).join('')+'</div>';
     if(!a.length)h+='<p class="small">Hiện chưa có mẫu thư nào được bật.</p>';
